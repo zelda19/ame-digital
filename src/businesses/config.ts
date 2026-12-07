@@ -40,6 +40,8 @@ const schema = z.object({
   heroTone: z.enum(['paper', 'dark']),
   frame: z.enum(['arch', 'soft', 'sharp']),
   imagery: z.enum(['none', 'salon', 'cafe', 'bike']),
+  featured: z.boolean().optional(),
+  previewImage: text.optional(),
   cta: ctaSchema,
   offerings: offeringsSchema.optional(),
   gallery: gallerySchema.optional(),

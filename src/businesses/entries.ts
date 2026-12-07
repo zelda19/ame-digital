@@ -2,6 +2,37 @@ import { validateBusiness, type BusinessConfig } from './config';
 
 const entries = [
   {
+    slug: 'moss-kettle',
+    name: 'Moss & Kettle Café',
+    kind: 'café',
+    headline: 'Take a seat. Stay a little.',
+    description: 'Coffee, warm rolls, and a window seat for slow mornings.',
+    showcaseSummary: 'Puts the menu, prices, and opening hours first, so guests can plan an unhurried visit.',
+    palette: 'forest',
+    typography: 'serif',
+    heroTone: 'paper',
+    frame: 'soft',
+    imagery: 'cafe',
+    featured: true,
+    previewImage: '/previews/moss-kettle-desktop.png',
+    cta: { label: 'See the menu', target: '#offerings' },
+    offerings: {
+      title: 'Menu',
+      note: 'Illustrative prices for this fictional business.',
+      items: [
+        ['Filter coffee', '₱120'],
+        ['Cardamom roll', '₱95'],
+        ['Seasonal tea', '₱110'],
+      ],
+    },
+    visit: {
+      navLabel: 'Visit & hours',
+      title: 'Plan a visit',
+      hours: 'Wednesday–Sunday, 8 am–3 pm',
+      note: 'This café is fictional. There is no physical address to visit.',
+    },
+  },
+  {
     slug: 'petal-part',
     name: 'Petal & Part Salon',
     kind: 'salon',
@@ -32,35 +63,6 @@ const entries = [
       title: 'Appointment inquiries',
       hours: 'Tuesday–Saturday, 10 am–6 pm',
       note: 'This demo shows where inquiry details would go. Demo only — no message will be sent.',
-    },
-  },
-  {
-    slug: 'moss-kettle',
-    name: 'Moss & Kettle Café',
-    kind: 'café',
-    headline: 'Take a seat. Stay a little.',
-    description: 'Coffee, warm rolls, and a window seat for slow mornings.',
-    showcaseSummary: 'Puts the menu, prices, and opening hours first, so guests can plan an unhurried visit.',
-    palette: 'forest',
-    typography: 'serif',
-    heroTone: 'paper',
-    frame: 'soft',
-    imagery: 'cafe',
-    cta: { label: 'See the menu', target: '#offerings' },
-    offerings: {
-      title: 'Menu',
-      note: 'Illustrative prices for this fictional business.',
-      items: [
-        ['Filter coffee', '₱120'],
-        ['Cardamom roll', '₱95'],
-        ['Seasonal tea', '₱110'],
-      ],
-    },
-    visit: {
-      navLabel: 'Visit',
-      title: 'Plan a visit',
-      hours: 'Wednesday–Sunday, 8 am–3 pm',
-      note: 'This café is fictional. There is no physical address to visit.',
     },
   },
   {

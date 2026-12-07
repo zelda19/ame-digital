@@ -88,3 +88,15 @@ Results:
 - `npm run smoke` against the fresh static export on loopback: **PASS**. The showcase, salon, café, and repair shop returned HTTP 200 and passed content checks; the unknown route returned HTTP 404.
 
 Lesson: Validate reserved route names and dependencies between configuration fields before export so invalid entries cannot become dead links or silently lose content.
+
+### Scroll visibility and card feedback
+
+- Removed scroll-triggered hiding from the shared layout. Demo cards keep their previews and labels stationary; the link arrow brightens on pointer hover.
+- `npm run lint`, `npm run typecheck`, `npm test` (6/6), `npm run build`, and `npm run smoke` passed. Chromium confirmed sections are visible before scrolling and the café link opens with Enter at 1280px and a tap at 320px.
+
+Lesson: Keep reading content visible on first paint and confine hover feedback to the link that explains the action.
+
+### Showcase headline and demo press feedback
+
+- The homepage headline types in once without shifting the layout. Demo previews respond to hover and press without delaying navigation. Reduced motion shows the complete headline immediately and uses a background change instead of a press transform.
+- Build, lint, type-check, all six tests, and route smoke checks passed. Chromium verified the progressive reveal, preview press states, navigation, and the reduced-motion alternative at 320px and 1280px.

@@ -29,7 +29,9 @@ export default function BusinessPage({ business }: { business: BusinessConfig })
               <p>{description}</p>
               <div className="actions">
                 <a className="button" href={cta.target}>{cta.label}</a>
+                {cta.target === '#offerings' && <a href="#visit">{visit.navLabel}</a>}
               </div>
+              <p className="hero-hours"><strong>Sample hours:</strong> {visit.hours}</p>
             </div>
             {imagery !== 'none' && <ArtFigure imagery={imagery} />}
           </section>
