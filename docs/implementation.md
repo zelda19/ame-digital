@@ -80,3 +80,11 @@ Results:
 - Playwright Chromium (`PLAYWRIGHT_BROWSERS_PATH=.verify/browsers`) passed all 20 layout and tap-target checks (`4 routes × 5 widths: 320, 360, 390, 768, 1440`) with zero horizontal overflow, zero page errors, and all interactive targets `≥ 44px` tall.
 - Chromium keyboard Tab reached all 8 links on `/` (including `/petal-part/`, `/moss-kettle/`, `/small-sprocket/`) and all 4 links on each business page with a `3px solid` outline. Minimum measured visible text contrast was `4.79:1` on `/` (`<h3>` card title on blush tint), `6.11:1` on `/petal-part/`, `6.77:1` on `/moss-kettle/`, and `5.83:1` on `/small-sprocket/`. All business pages rendered `"Fictional business demo"` and inquiry sections rendered `"Demo only — no message will be sent."`
 - Markdown link check verified all 20 relative links across 10 repository `.md` files resolved.
+
+### Phase 5 review corrections
+
+- `npm test`: **PASS**, 6/6. Reserved slugs `404` and `500` report a `slug` error, while `shop-404` remains valid. A populated gallery with `imagery: 'none'` reports a `gallery` error; a gallery with artwork and an entry with neither gallery nor artwork both validate.
+- `npm run lint`, `npm run typecheck`, and `NEXT_TELEMETRY_DISABLED=1 npm run build`: **PASS**. The static build exported the showcase, all three businesses, and `out/404.html`, with no prototype or reference directories.
+- `npm run smoke` against the fresh static export on loopback: **PASS**. The showcase, salon, café, and repair shop returned HTTP 200 and passed content checks; the unknown route returned HTTP 404.
+
+Lesson: Validate reserved route names and dependencies between configuration fields before export so invalid entries cannot become dead links or silently lose content.

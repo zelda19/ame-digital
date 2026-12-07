@@ -26,7 +26,10 @@ const ctaSchema = z.object({
 }).strict();
 
 const schema = z.object({
-  slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).refine(
+    slug => slug !== '404' && slug !== '500',
+    'Slug is reserved for a Next.js error page',
+  ),
   name: text,
   kind: text,
   headline: text,
@@ -44,6 +47,9 @@ const schema = z.object({
 }).strict().refine(
   entry => entry.cta.target !== '#offerings' || Boolean(entry.offerings),
   { message: 'cta.target "#offerings" requires an offerings section', path: ['cta', 'target'] },
+).refine(
+  entry => !entry.gallery || entry.imagery !== 'none',
+  { message: 'Gallery requires imagery other than "none"', path: ['gallery'] },
 );
 
 export type BusinessConfig = z.infer<typeof schema>;
