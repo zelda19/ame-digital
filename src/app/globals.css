@@ -292,12 +292,13 @@ footer { padding-block: 28px; font-size: .875rem; color: var(--muted); }
 }
 
 .demo-bar { background: var(--ls-ink); color: var(--ls-deep-muted); font-size: .875rem; }
-.demo-bar-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; }
+.demo-bar-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; padding-block: 4px; }
 .demo-bar a { color: #ffffff; font-weight: 600; }
 .demo-bar a:focus-visible { outline-color: #ffffff; }
-.demo-switch { display: flex; flex-wrap: wrap; gap: 4px; }
+.demo-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
 .demo-switch a {
-  padding: 0 10px;
+  min-height: 36px;
+  padding: 6px 10px;
   border-radius: 6px;
   color: var(--ls-deep-muted);
   text-decoration: none;
@@ -408,11 +409,55 @@ dd { font-variant-numeric: tabular-nums; }
   .pair, .prep { gap: 32px; }
 }
 
+@media (pointer: coarse) {
+  .button { min-height: 48px; padding: 12px 22px; }
+}
+
+@media (max-width: 640px) {
+  .business-page { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .demo-bar {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: 40;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgb(10 20 44 / 32%);
+  }
+  .demo-bar .wrap { width: 100%; padding-inline: 12px; }
+  .demo-bar-inner > span { display: none; }
+  .demo-bar-inner { flex-wrap: nowrap; padding-block: 6px; }
+  .demo-bar a { font-size: .8125rem; white-space: nowrap; }
+  .demo-switch a { padding: 6px 10px; }
+}
+
 @media (max-width: 520px) {
   .wrap { width: calc(100% - 32px); }
-  .hero, .section { padding-block: 36px; }
+  .bar { padding-block: 8px; gap: 4px 12px; }
+  .brand span { display: none; }
+  nav { gap: 0 16px; font-size: .9375rem; }
+  .site-head nav a { text-decoration: none; font-weight: 500; }
+  .hero { padding-block: 24px 36px; gap: 24px; }
+  .section { padding-block: 36px; }
+  .hero .actions { margin-top: 20px; gap: 8px 16px; }
+  .stage {
+    display: flex;
+    justify-content: center;
+    padding: 20px 28px;
+    border-radius: 16px;
+  }
+  .stage .desktop { display: none; }
+  .stage .phone {
+    position: static;
+    width: min(240px, 78%);
+    border-width: 4px;
+    border-radius: 18px;
+    animation: stage-in 520ms var(--ease-butter) backwards;
+  }
   .pair, .gallery, .prep { grid-template-columns: 1fr; }
   .examples article:not([data-featured="true"]):has(.card-media-wrap) { grid-template-columns: 1fr; row-gap: 16px; }
   .examples article { padding: 16px; }
   .actions .button { width: 100%; justify-content: center; }
+  .business-page[data-frame="medallion"] .demo-hero .hero { padding-block: 32px 40px; gap: 24px; }
+  footer { padding-bottom: max(28px, env(safe-area-inset-bottom)); }
 }
