@@ -12,7 +12,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const business = businesses.find(entry => entry.slug === slug);
-  return { title: business ? `${business.name} — Fictional business demo` : 'Not found' };
+  return { title: business ? `${business.name} · Fictional business demo` : 'Not found' };
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

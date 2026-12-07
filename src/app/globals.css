@@ -6,7 +6,6 @@
   --action: #254f83;
   --wash: #dce8f6;
   --rule: #bdcbd9;
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-butter: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: linear(0, 0.0515, 0.17, 0.3152, 0.4618, 0.5955, 0.7093, 0.8011, 0.8718, 0.9239, 0.9605, 0.985, 1.0003, 1.0089, 1.0129, 1.014, 1.0133, 1.0116, 1.0096, 1.0076, 1.0057, 1.0041, 1.0028, 1.0018, 1);
@@ -15,38 +14,7 @@
   font: 1rem/1.55 system-ui, sans-serif;
 }
 
-[data-palette="rose"] {
-  --brand-paper: #faf5ef;
-  --brand-ink: #47362f;
-  --brand-accent: #904743;
-  --brand-tint: #ecd7ce;
-}
-
-[data-palette="forest"] {
-  --brand-paper: #f4f1e6;
-  --brand-ink: #233b2e;
-  --brand-accent: #315c43;
-  --brand-tint: #dce2cd;
-}
-
-[data-palette="workshop"] {
-  --brand-paper: #f7f5ef;
-  --brand-ink: #292b28;
-  --brand-accent: #a93a13;
-  --brand-tint: #e9e2d2;
-}
-
-.business-page[data-palette],
-:root:has(.business-page[data-palette="rose"]),
-:root:has(.business-page[data-palette="forest"]),
-:root:has(.business-page[data-palette="workshop"]) {
-  --paper: var(--brand-paper);
-  --ink: var(--brand-ink);
-  --action: var(--brand-accent);
-  --wash: var(--brand-tint);
-  --rule: color-mix(in srgb, var(--ink) 22%, var(--paper));
-}
-
+[data-palette="rose"],
 :root:has(.business-page[data-palette="rose"]) {
   --brand-paper: #faf5ef;
   --brand-ink: #47362f;
@@ -54,6 +22,7 @@
   --brand-tint: #ecd7ce;
 }
 
+[data-palette="forest"],
 :root:has(.business-page[data-palette="forest"]) {
   --brand-paper: #f4f1e6;
   --brand-ink: #233b2e;
@@ -61,11 +30,21 @@
   --brand-tint: #dce2cd;
 }
 
+[data-palette="workshop"],
 :root:has(.business-page[data-palette="workshop"]) {
   --brand-paper: #f7f5ef;
   --brand-ink: #292b28;
   --brand-accent: #a93a13;
   --brand-tint: #e9e2d2;
+}
+
+.business-page[data-palette],
+:root:has(.business-page[data-palette]) {
+  --paper: var(--brand-paper);
+  --ink: var(--brand-ink);
+  --action: var(--brand-accent);
+  --wash: var(--brand-tint);
+  --rule: color-mix(in srgb, var(--ink) 22%, var(--paper));
 }
 
 .business-page {

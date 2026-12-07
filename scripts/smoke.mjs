@@ -7,9 +7,16 @@ const directory = await index.text();
 assert(directory.includes('Ame Digital'), 'Ame Digital branding missing');
 assert(directory.includes('Explore the demos'), 'Explore the demos CTA missing');
 assert(directory.includes('Let customers'), 'showcase headline missing');
-assert(directory.includes('moss-kettle-desktop.png'), 'actual café screenshot missing on showcase');
+for (const size of ['desktop', 'mobile']) {
+  const path = `/previews/moss-kettle-${size}.png`;
+  assert(directory.includes(path), `${path} missing on showcase`);
+  const image = await fetch(new URL(path, base));
+  assert.equal(image.status, 200, `${path} HTTP status`);
+  assert.equal(image.headers.get('content-type')?.split(';')[0].trim().toLowerCase(), 'image/png', `${path} content type`);
+  await image.body?.cancel();
+}
 assert(directory.includes('What should customers find first?'), 'inquiry preparation section missing');
-assert(directory.includes('Demo only — no message will be sent.'), 'approved demo notice missing on showcase');
+assert(directory.includes('Demo only. No message will be sent.'), 'approved demo notice missing on showcase');
 assert(!directory.includes('mailto:'), 'unexpected mailto link on showcase');
 
 for (const [slug, palette, face, hero, frame, marker] of [
@@ -31,4 +38,4 @@ for (const [slug, palette, face, hero, frame, marker] of [
 }
 
 assert.equal((await fetch(`${base}/unknown-demo/`)).status, 404);
-console.log('PASS: Open Door showcase, three distinct business pages, unknown route 404');
+console.log('PASS: Ame Digital showcase, desktop and mobile PNG previews, three distinct business pages, unknown route 404');

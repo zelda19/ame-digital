@@ -37,7 +37,7 @@ const entries = [
     name: 'Petal & Part Salon',
     kind: 'salon',
     headline: 'A fresh cut. A fresh start.',
-    description: 'A quiet neighborhood studio for cuts, styling, and a fresh start.',
+    description: 'A quiet neighborhood studio for cuts and everyday styling.',
     showcaseSummary: 'Lets clients browse cuts and styling with starting prices, see finished looks, and ask about an appointment.',
     palette: 'rose',
     typography: 'editorial',
@@ -62,7 +62,7 @@ const entries = [
       navLabel: 'Hours and inquiries',
       title: 'Appointment inquiries',
       hours: 'Tuesday–Saturday, 10 am–6 pm',
-      note: 'This demo shows where inquiry details would go. Demo only — no message will be sent.',
+      note: 'This demo shows where inquiry details would go. Demo only. No message will be sent.',
     },
   },
   {
@@ -91,7 +91,7 @@ const entries = [
       navLabel: 'Hours and inquiries',
       title: 'Repair inquiries',
       hours: 'Monday–Friday, noon–7 pm',
-      note: 'This demo shows where inquiry details would go. Demo only — no message will be sent.',
+      note: 'This demo shows where inquiry details would go. Demo only. No message will be sent.',
     },
   },
 ] satisfies BusinessConfig[];

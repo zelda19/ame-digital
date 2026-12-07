@@ -31,12 +31,12 @@ export default function Home() {
                 </span>
               ))}
             </h1>
-            <p>Show what you offer, when you’re open, and how to reach you—all on a website that feels like your business.</p>
+            <p>Show what you offer, when you’re open, and how to reach you on a website that fits your business.</p>
             <div className="actions">
               <a className="button" href="#examples">Explore the demos</a>
               <a href="#inquire">How inquiries work</a>
             </div>
-            <p>Fictional examples — no message will be sent.</p>
+            <p>Fictional examples. No messages are sent.</p>
           </div>
           <figure>
             <Link
@@ -69,7 +69,7 @@ export default function Home() {
               </div>
             </Link>
             <figcaption>
-              Actual desktop and phone screenshots of the fictional Moss &amp; Kettle Café demo
+              Moss &amp; Kettle Café on desktop and phone (fictional demo)
             </figcaption>
           </figure>
         </section>
@@ -138,7 +138,7 @@ export default function Home() {
             <div>
               <h2>What should customers find first?</h2>
               <p>Have these ready when you inquire. They help decide what goes first on your site.</p>
-              <p>Demo only — no message will be sent.</p>
+              <p>Demo only. No message will be sent.</p>
             </div>
             <ul>
               <li><strong>What you do</strong>Your business type, what you offer, and where customers find you.</li>

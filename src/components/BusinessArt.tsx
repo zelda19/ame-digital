@@ -49,7 +49,7 @@ export function ArtFigure({
   return (
     <figure>
       <BusinessArt imagery={imagery} />
-      <figcaption>{caption} · photography placeholder</figcaption>
+      <figcaption>{caption}</figcaption>
     </figure>
   );
 }
