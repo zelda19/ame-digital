@@ -1,25 +1,43 @@
-# Business Starter Kit
+# Ame Digital
 
-A local demo of a shared business-page template for fictional businesses.
+**A website starter kit for small businesses.**
 
-## Local preview
+[**View the live demo →**](https://ame-digital.vercel.app/)
 
-Use Node.js 22 or newer, npm, and Python 3 for the local static preview.
+Three fictional businesses—a salon, a café, and a bicycle repair shop—show how one shared template can support different branding, content, and sections. Inquiries are for demonstration only; no messages are sent.
+
+## Quick start
+
+Requires Node.js 22 or newer and npm.
 
 ```sh
 npm ci
+npm run dev -- --hostname 127.0.0.1
+```
+
+Open [localhost:3000](http://localhost:3000/).
+
+## Verify and preview the static build
+
+```sh
 npm run lint
 npm run typecheck
+npm test
 npm run build
+```
+
+To serve the static export in `out/`, use Python 3:
+
+```sh
 python3 -m http.server 4173 --bind 127.0.0.1 --directory out
 ```
 
-Open <http://127.0.0.1:4173/>. In another terminal, run `npm run smoke` to check the index, business routes, and 404. For development, run `npm run dev -- --hostname 127.0.0.1`.
+Open [localhost:4173](http://127.0.0.1:4173/). With the preview running, use `npm run smoke` to check the index, business pages, and 404 behavior.
 
-Add a business by adding one entry in `src/businesses/entries.ts`, using the options in `src/businesses/config.ts`. Rebuild to generate its page. All examples are fictional and inquiry sections are labeled demo-only — no message will be sent.
+## Add a business
 
-See the [implementation log](docs/implementation.md) for verification results.
+Add an entry to the [business configurations](src/businesses/entries.ts) using the [configuration schema](src/businesses/config.ts). Rebuild to generate the new page. No shared UI changes are required.
 
-## Architecture
+## Project documentation
 
-See the [workspace map](CONTEXT.md) and [architecture decisions](docs/decisions.md).
+Built with Next.js, TypeScript, and Tailwind CSS. See the [workspace map](CONTEXT.md), [architecture decisions](docs/decisions.md), and [verification log](docs/implementation.md).
