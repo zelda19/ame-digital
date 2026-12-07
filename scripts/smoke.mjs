@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+
+const base = process.argv[2] ?? 'http://127.0.0.1:4173';
+const index = await fetch(base);
+assert.equal(index.status, 200);
+const directory = await index.text();
+assert(directory.includes('Let customers'), 'showcase headline missing');
+assert(directory.includes('What should customers find first?'), 'inquiry preparation section missing');
+assert(directory.includes('Demo only — no message will be sent.'), 'approved demo notice missing on showcase');
+assert(!directory.includes('mailto:'), 'unexpected mailto link on showcase');
+
+for (const [slug, palette, face, hero, frame, marker] of [
+  ['petal-part', 'rose', 'editorial', 'paper', 'arch', 'A fresh cut. A fresh start.'],
+  ['moss-kettle', 'forest', 'serif', 'paper', 'soft', 'Take a seat. Stay a little.'],
+  ['small-sprocket', 'workshop', 'heavy', 'dark', 'sharp', 'Ride better. Keep rolling.'],
+]) {
+  assert(new RegExp(`href="/${slug}/?"`).test(directory), `${slug} missing from index`);
+  const response = await fetch(`${base}/${slug}/`);
+  assert.equal(response.status, 200, slug);
+  const html = await response.text();
+  assert(html.includes(`data-palette="${palette}"`), `${slug} palette`);
+  assert(html.includes(`data-face="${face}"`), `${slug} typography`);
+  assert(html.includes(`data-hero="${hero}"`), `${slug} hero tone`);
+  assert(html.includes(`data-frame="${frame}"`), `${slug} frame`);
+  assert(html.includes('Fictional business demo'), `${slug} fictional label`);
+  assert(html.includes(marker), `${slug} headline marker`);
+  assert(!html.includes('mailto:'), `${slug} unexpected mailto`);
+}
+
+assert.equal((await fetch(`${base}/unknown-demo/`)).status, 404);
+console.log('PASS: Open Door showcase, three distinct business pages, unknown route 404');
