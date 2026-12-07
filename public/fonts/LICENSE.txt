@@ -1,0 +1,5 @@
+Inter (inter-var.woff) is a subset copy licensed under the SIL Open Font License 1.1:
+https://openfontlicense.org (Copyright 2016 The Inter Project Authors).
+
+P052 (p052-roman.woff, p052-italic.woff) is a subset copy from URW Base 35 Fonts
+(Artifex Software / URW++), distributed under the GNU AGPLv3.

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { businesses } from '../../businesses/entries';
+import { businesses, getBusiness } from '../../businesses/entries';
 import BusinessPage from '../../components/BusinessPage';
 
 export const dynamicParams = false;
@@ -11,13 +11,14 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const business = businesses.find(entry => entry.slug === slug);
+  const business = getBusiness(slug);
   return { title: business ? `${business.name} · Fictional business demo` : 'Not found' };
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const business = businesses.find(entry => entry.slug === slug);
+  const business = getBusiness(slug);
   if (!business) notFound();
-  return <BusinessPage business={business} />;
+  const demos = businesses.map(({ slug: id, name, kind }) => ({ slug: id, name, kind }));
+  return <BusinessPage business={business} demos={demos} />;
 }

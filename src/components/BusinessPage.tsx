@@ -1,9 +1,18 @@
 import Link from 'next/link';
 import type { BusinessConfig } from '../businesses/config';
 import { ArtFigure } from './BusinessArt';
+import { ArrowLeft } from './Icons';
 
-export default function BusinessPage({ business }: { business: BusinessConfig }) {
-  const { name, headline, description, palette, typography, heroTone, frame, imagery, cta, offerings, gallery, visit } = business;
+type DemoLink = { slug: string; name: string; kind: string };
+
+export default function BusinessPage({
+  business,
+  demos = [],
+}: {
+  business: BusinessConfig;
+  demos?: DemoLink[];
+}) {
+  const { slug, name, headline, description, palette, typography, heroTone, frame, imagery, cta, offerings, gallery, visit } = business;
   return (
     <div
       className="business-page"
@@ -12,19 +21,37 @@ export default function BusinessPage({ business }: { business: BusinessConfig })
       data-hero={heroTone}
       data-frame={frame}
     >
+      <div className="demo-bar">
+        <div className="wrap demo-bar-inner">
+          <Link href="/"><ArrowLeft /> All demos</Link>
+          <span>Fictional demo by Ame Digital</span>
+          {demos.length > 1 && (
+            <nav className="demo-switch" aria-label="Switch demo">
+              {demos.map(item => (
+                <Link
+                  key={item.slug}
+                  href={`/${item.slug}/`}
+                  aria-current={item.slug === slug ? 'page' : undefined}
+                  aria-label={`${item.kind}: ${item.name}`}
+                >
+                  {item.kind}
+                </Link>
+              ))}
+            </nav>
+          )}
+        </div>
+      </div>
       <header className="wrap bar">
         <strong>{name}</strong>
         <nav aria-label="Demo navigation">
           {offerings && <a href="#offerings">{offerings.title}</a>}
           <a href="#visit">{visit.navLabel}</a>
-          <Link href="/">Back to showcase</Link>
         </nav>
       </header>
       <main>
         <div className="demo-hero">
           <section className="wrap hero">
             <div>
-              <p className="label">Fictional business demo</p>
               <h1>{headline}</h1>
               <p>{description}</p>
               <div className="actions">

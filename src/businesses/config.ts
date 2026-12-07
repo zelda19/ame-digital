@@ -1,16 +1,27 @@
 import { z } from 'zod';
 
 const text = z.string().trim().min(1);
+const localImage = z.string().regex(
+  /^\/[a-z0-9/-]+\.(?:png|jpe?g|webp|avif)$/i,
+  'Must be a local image path starting with "/"',
+);
+const RESERVED_SLUGS = new Set(['404', '500', 'index', 'previews', 'fonts']);
 
 const offeringsSchema = z.object({
   title: text,
   note: text,
-  items: z.array(z.tuple([text, text])).min(1),
+  items: z.array(z.tuple([text, text])).min(1).refine(
+    items => new Set(items.map(([itemName]) => itemName)).size === items.length,
+    'Offering item names must be unique',
+  ),
 }).strict();
 
 const gallerySchema = z.object({
   note: text,
-  captions: z.array(text).min(1),
+  captions: z.array(text).min(1).refine(
+    captions => new Set(captions).size === captions.length,
+    'Gallery captions must be unique',
+  ),
 }).strict();
 
 const visitSchema = z.object({
@@ -27,8 +38,8 @@ const ctaSchema = z.object({
 
 const schema = z.object({
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).refine(
-    slug => slug !== '404' && slug !== '500',
-    'Slug is reserved for a Next.js error page',
+    slug => !RESERVED_SLUGS.has(slug),
+    'Slug is reserved for a built-in route or static asset directory',
   ),
   name: text,
   kind: text,
@@ -38,10 +49,11 @@ const schema = z.object({
   palette: z.enum(['rose', 'forest', 'workshop']),
   typography: z.enum(['editorial', 'serif', 'heavy']),
   heroTone: z.enum(['paper', 'dark']),
-  frame: z.enum(['arch', 'soft', 'sharp']),
+  frame: z.enum(['arch', 'soft', 'sharp', 'medallion']),
   imagery: z.enum(['none', 'salon', 'cafe', 'bike']),
   featured: z.boolean().optional(),
-  previewImage: text.optional(),
+  previewImage: localImage.optional(),
+  mobilePreviewImage: localImage.optional(),
   cta: ctaSchema,
   offerings: offeringsSchema.optional(),
   gallery: gallerySchema.optional(),

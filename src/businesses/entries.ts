@@ -10,11 +10,12 @@ const entries = [
     showcaseSummary: 'Puts the menu, prices, and opening hours first, so guests can plan an unhurried visit.',
     palette: 'forest',
     typography: 'serif',
-    heroTone: 'paper',
-    frame: 'soft',
+    heroTone: 'dark',
+    frame: 'medallion',
     imagery: 'cafe',
     featured: true,
     previewImage: '/previews/moss-kettle-desktop.png',
+    mobilePreviewImage: '/previews/moss-kettle-mobile.png',
     cta: { label: 'See the menu', target: '#offerings' },
     offerings: {
       title: 'Menu',
@@ -44,6 +45,7 @@ const entries = [
     heroTone: 'paper',
     frame: 'arch',
     imagery: 'salon',
+    previewImage: '/previews/petal-part-desktop.png',
     cta: { label: 'Ask about an appointment', target: '#visit' },
     offerings: {
       title: 'Services',
@@ -77,6 +79,7 @@ const entries = [
     heroTone: 'dark',
     frame: 'sharp',
     imagery: 'bike',
+    previewImage: '/previews/small-sprocket-desktop.png',
     cta: { label: 'Ask about a repair', target: '#visit' },
     offerings: {
       title: 'Repairs',
@@ -99,4 +102,11 @@ const entries = [
 export const businesses = entries.map(validateBusiness);
 if (new Set(businesses.map(({ slug }) => slug)).size !== businesses.length) {
   throw new Error('Invalid business configuration: duplicate slug');
+}
+if (businesses.filter(({ featured }) => featured).length > 1) {
+  throw new Error('Invalid business configuration: at most one business can be featured');
+}
+
+export function getBusiness(slug: string): BusinessConfig | undefined {
+  return businesses.find(entry => entry.slug === slug);
 }
