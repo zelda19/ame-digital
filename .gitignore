@@ -4,3 +4,12 @@ out/
 next-env.d.ts
 *.tsbuildinfo
 .verify/
+
+# Docs and planning
+docs/
+planning/
+prototypes/
+reference/
+AGENTS.md
+CONTEXT.md
+src/CONTEXT.md
