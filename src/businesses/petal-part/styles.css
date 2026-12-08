@@ -1,0 +1,5 @@
+.editorial-list { max-width: 860px; }
+.service-list.editorial-list .service-row { padding-block: 20px; }
+.editorial-list dt {
+  font: 400 1.45rem/1.2 var(--font-display);
+}
