@@ -1,23 +1,18 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { businesses } from '../businesses/entries';
 import ContactInquiry from '../components/ContactInquiry';
-import DemoCursor from '../components/DemoCursor';
 import ExamplesShowcase from '../components/ExamplesShowcase';
 import HeroShowcase from '../components/HeroShowcase';
-import StorefrontMotionReel from '../components/StorefrontMotionReel';
 import {
+  ArrowRight,
+  CheckIcon,
   FacebookBrandIcon,
   MailIcon,
   MessengerBrandIcon,
+  PhoneIcon,
   TikTokBrandIcon,
 } from '../components/Icons';
 import { siteConfig } from '../config/site';
-
-const headline = ['Let customers', 'find you online'];
-const headlineLines = headline.map((line, row) => ({
-  line,
-  offset: headline.slice(0, row).reduce((sum, prev) => sum + [...prev].length, 0),
-}));
 
 type SocialItem = {
   label: string;
@@ -35,31 +30,39 @@ function SocialIconRow() {
   ];
 
   return (
-    <div className="social-row" aria-label="Social and contact channels">
-      {items.map(({ label, href, external, icon }) =>
-        href ? (
-          <a
-            key={label}
-            className="social-icon"
-            href={href}
-            aria-label={label}
-            title={label}
-            target={external ? '_blank' : undefined}
-            rel={external ? 'noopener noreferrer' : undefined}
-          >
-            {icon}
-          </a>
-        ) : (
-          <span
-            key={label}
-            className="social-icon"
-            role="img"
-            aria-label={`${label} (not yet linked)`}
-            title={label}
-          >
-            {icon}
-          </span>
-        ),
+    <div className="social-block">
+      <div className="social-row" aria-label="Social and contact channels">
+        {items.map(({ label, href, external, icon }) =>
+          href ? (
+            <a
+              key={label}
+              className="social-icon"
+              href={href}
+              aria-label={label}
+              title={label}
+              target={external ? '_blank' : undefined}
+              rel={external ? 'noopener noreferrer' : undefined}
+            >
+              {icon}
+            </a>
+          ) : (
+            <span
+              key={label}
+              className="social-icon"
+              role="img"
+              aria-label={`${label} (not yet linked)`}
+              title={label}
+            >
+              {icon}
+            </span>
+          ),
+        )}
+      </div>
+      {siteConfig.phone && (
+        <a className="contact-phone-link" href={siteConfig.phone.href}>
+          <PhoneIcon />
+          <span>{siteConfig.phone.display}</span>
+        </a>
       )}
     </div>
   );
@@ -75,6 +78,7 @@ export default function Home() {
       mobilePreviewImage,
     }),
   );
+
   const exampleItems = businesses.map(
     ({
       slug,
@@ -83,18 +87,17 @@ export default function Home() {
       showcaseSummary,
       palette,
       typography,
-      featured,
       previewImage,
+      mobilePreviewImage,
       offerings,
       secondaryOfferings,
       gallery,
       location,
     }) => {
-      const sampleArea = location
-        ? `Sample area: ${location.area.replace(/,\s*San Mateo,\s*Rizal$/i, '')}`
+      const area = location
+        ? location.area.replace(/,\s*San Mateo,\s*Rizal$/i, '')
         : undefined;
       const meta = [
-        sampleArea,
         offerings?.title,
         secondaryOfferings?.title,
         offerings && 'Prices',
@@ -103,16 +106,18 @@ export default function Home() {
       ]
         .filter(Boolean)
         .join(' · ');
+
       return {
         slug,
         name,
         kind,
+        area,
         meta,
         showcaseSummary,
         palette,
         typography,
-        featured,
         previewImage,
+        mobilePreviewImage,
       };
     },
   );
@@ -126,33 +131,38 @@ export default function Home() {
             <span>{siteConfig.location}</span>
           </div>
           <nav aria-label="Main navigation">
-            <a href="#examples">Demos</a>
-            <a href="#pilot">Free pilot</a>
+            <a href="#examples">Work</a>
+            <a href="#services">Services</a>
+            <a href="#process">Process</a>
             <a href="#inquire">Contact</a>
           </nav>
         </header>
       </div>
+
       <main>
         <div className="site-hero">
           <section className="wrap hero">
-            <div>
-              <h1 className="typing-headline">
-                <span className="sr-only">{headline.join(' ')}</span>
-                {headlineLines.map(({ line, offset }, row) => (
-                  <span key={line} aria-hidden="true">
-                    {row > 0 && <br />}
-                    {[...line].map((letter, column) => (
-                      <span key={column} style={{ '--letter': offset + column + 1 } as CSSProperties}>{letter}</span>
-                    ))}
-                  </span>
-                ))}
+            <div className="hero-copy">
+              <h1 className="hero-reveal">
+                Let customers
+                <br />
+                find you online
               </h1>
-              <p>Show what you offer, when you’re open, and how to reach you, on a website built for small businesses in {siteConfig.location}.</p>
-              <div className="actions">
-                <a className="button" href="#examples">Explore the demos</a>
-                <a href="#inquire">Request a free preview</a>
+              <p className="hero-reveal hero-reveal-delay-1">
+                Show what you offer, when you’re open, and how to reach you, on a website built for
+                small businesses in {siteConfig.location}.
+              </p>
+              <div className="actions hero-reveal hero-reveal-delay-2">
+                <a className="button" href="#examples">
+                  Explore the demos <ArrowRight />
+                </a>
+                <a className="button-secondary" href="#inquire">
+                  Request a free preview
+                </a>
               </div>
-              <p className="note">{businesses.length} fictional {siteConfig.location} demos · Built from one reusable template</p>
+              <p className="note hero-reveal hero-reveal-delay-2">
+                {businesses.length} live {siteConfig.location} demos · Mobile-first · No upfront commitment
+              </p>
             </div>
             <HeroShowcase items={heroItems} />
           </section>
@@ -160,32 +170,91 @@ export default function Home() {
 
         <section className="wrap section" id="examples">
           <h2>Picture your business here</h2>
-          <p>{businesses.length} fictional {siteConfig.location} sites built from one template. Each puts what local customers ask about first.</p>
+          <p>
+            Four fictional {siteConfig.location} websites built around what local customers ask
+            first. Switch between desktop and mobile previews, or open any site to try it live.
+          </p>
           <ExamplesShowcase items={exampleItems} />
         </section>
 
-        <StorefrontMotionReel />
+        <section className="services-section" id="services">
+          <div className="wrap section services-layout">
+            <div className="services-intro">
+              <h2>Websites built around what customers ask</h2>
+              <p>
+                Every site is designed to be clear on a phone screen, fast to load on mobile data,
+                and simple for customers to act on without digging through social posts.
+              </p>
+              <div className="baseline-block">
+                <h3>Included in every build</h3>
+                <ul className="baseline-list">
+                  {siteConfig.includedBaseline.map(item => (
+                    <li key={item}>
+                      <CheckIcon />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="services-list">
+              {siteConfig.services.map(service => (
+                <article key={service.title} className="service-item">
+                  <div className="service-item-head">
+                    <h3>{service.title}</h3>
+                    <p className="service-fit">{service.fit}</p>
+                  </div>
+                  <p className="service-desc">{service.description}</p>
+                  <ul className="service-highlights">
+                    {service.highlights.map(point => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
 
         <div className="band">
-          <div className="wrap section pair">
-            <section id="pilot">
+          <div className="wrap section process-grid">
+            <section id="process">
+              <h2>How it works</h2>
+              <p className="pair-lead">
+                Straightforward steps from first message to live site. You review a working preview
+                first and decide separately if you want to launch.
+              </p>
+              <ol className="process-list">
+                {siteConfig.processSteps.map(step => (
+                  <li key={step.title}>
+                    <div>
+                      <strong>{step.title}</strong>
+                      <p>{step.description}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            <aside className="pilot-card" id="pilot">
               <h2>{siteConfig.pilotOffer.heading}</h2>
               <p className="pair-lead">{siteConfig.pilotOffer.summary}</p>
-              <ul>
+              <ul className="pilot-list">
                 {siteConfig.pilotOffer.deliverables.map(item => (
-                  <li key={item}>{item}</li>
+                  <li key={item}>
+                    <CheckIcon />
+                    <span>{item}</span>
+                  </li>
                 ))}
               </ul>
               <p className="pilot-note">{siteConfig.pilotOffer.footnote}</p>
-            </section>
-            <section id="process">
-              <h2>How it works</h2>
-              <ol>
-                <li>Send your approved services, prices, hours, and contact details.</li>
-                <li>Review a phone-friendly preview and request one revision.</li>
-                <li>Share quick feedback, and decide separately if you want to go live.</li>
-              </ol>
-            </section>
+              <div className="pilot-action">
+                <a className="button" href="#inquire">
+                  Start with a free preview <ArrowRight />
+                </a>
+              </div>
+            </aside>
           </div>
         </div>
 
@@ -193,11 +262,23 @@ export default function Home() {
           <section className="wrap section prep" id="inquire">
             <div>
               <h2>Start with a free preview</h2>
-              <p>Have these details ready when you reach out. They shape what customers see first on your phone-friendly preview.</p>
+              <p>
+                Have these details ready when you reach out. They shape what customers see first on
+                your phone-friendly preview.
+              </p>
               <ul className="prep-list">
-                <li><strong>What you offer &amp; prices</strong>Your approved menu, services, or starting rates.</li>
-                <li><strong>Hours &amp; landmark</strong>When you’re open and how local customers find your spot.</li>
-                <li><strong>Where inquiries should go</strong>Your active Facebook/Messenger page or business phone number.</li>
+                <li>
+                  <strong>What you offer &amp; prices</strong>
+                  Your approved menu, services, or starting rates
+                </li>
+                <li>
+                  <strong>Hours &amp; landmark</strong>
+                  When you’re open and how local customers find your spot
+                </li>
+                <li>
+                  <strong>Where inquiries should go</strong>
+                  Your active Facebook/Messenger page or business phone number
+                </li>
               </ul>
               <SocialIconRow />
             </div>
@@ -205,10 +286,20 @@ export default function Home() {
           </section>
         </div>
       </main>
+
       <div className="site-foot">
-        <footer className="wrap">{siteConfig.brandName} · {siteConfig.location} · Interactive fictional demos</footer>
+        <footer className="wrap footer-inner">
+          <span>
+            {siteConfig.brandName} · {siteConfig.location} · Interactive fictional demos
+          </span>
+          <div className="footer-links">
+            <a href="#examples">Work</a>
+            <a href="#services">Services</a>
+            <a href="#process">Process</a>
+            <a href="#inquire">Contact</a>
+          </div>
+        </footer>
       </div>
-      <DemoCursor />
     </>
   );
 }

@@ -2,142 +2,128 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import type { BusinessConfig } from '../businesses/config';
-import { ArrowRight } from './Icons';
+import { ArrowRight, BrowserDots } from './Icons';
 
 export type ExampleCardItem = {
   slug: string;
   name: string;
   kind: string;
+  area?: string;
   meta: string;
   showcaseSummary: string;
   palette: BusinessConfig['palette'];
   typography: BusinessConfig['typography'];
-  featured?: boolean;
   previewImage?: string;
+  mobilePreviewImage?: string;
 };
 
-const SPOTLIGHT_SWITCH_MS = 4800;
+type PreviewMode = 'desktop' | 'mobile';
 
 export default function ExamplesShowcase({ items }: { items: ExampleCardItem[] }) {
-  const rootRef = useRef<HTMLDivElement>(null);
-  const initialIndex = Math.max(0, items.findIndex(entry => entry.featured));
-  const [activeIndex, setActiveIndex] = useState(initialIndex);
-  const [paused, setPaused] = useState(false);
-  const [inView, setInView] = useState(false);
-  const count = items.length;
-  const active = items[activeIndex] ?? items[0];
-  const rest = items.filter((_, index) => index !== activeIndex);
-
-  useEffect(() => {
-    const el = rootRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
-    const observer = new IntersectionObserver(entries => {
-      setInView(entries[0]?.isIntersecting ?? false);
-    });
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (paused || !inView || count <= 1) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches) return;
-    const timer = window.setInterval(() => {
-      setActiveIndex(current => (current + 1) % count);
-    }, SPOTLIGHT_SWITCH_MS);
-    return () => window.clearInterval(timer);
-  }, [paused, inView, count, activeIndex]);
+  const [mode, setMode] = useState<PreviewMode>('desktop');
 
   return (
-    <div
-      ref={rootRef}
-      className="examples"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={event => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-          setPaused(false);
-        }
-      }}
-    >
-      <article
-        key={active.slug}
-        className="featured-card"
-        data-palette={active.palette}
-        data-face={active.typography}
-        data-featured="true"
-      >
-        <Link
-          href={`/${active.slug}/`}
-          className="card-media-wrap featured-media-link"
-          data-cursor={`View ${active.kind}`}
-          aria-label={`Open the ${active.name} demo`}
+    <div className="work-showcase">
+      <div className="work-toolbar">
+        <p className="work-count">{items.length} interactive San Mateo, Rizal demos</p>
+        <div
+          className="view-toggle"
+          role="group"
+          aria-label="Choose preview device view"
+          data-mode={mode}
         >
-          {active.previewImage && (
-            <Image
-              className="art"
-              src={active.previewImage}
-              alt={`Screenshot of the fictional ${active.name} demo`}
-              width={1200}
-              height={760}
-            />
-          )}
-        </Link>
-        <div className="card-body featured-body">
-          {count > 1 && (
-            <div className="spotlight-pills" role="group" aria-label="Select spotlight business">
-              {items.map((item, index) => (
-                <button
-                  key={item.slug}
-                  type="button"
-                  className="spotlight-pill"
-                  aria-pressed={index === activeIndex}
-                  onClick={() => setActiveIndex(index)}
-                >
-                  {item.kind}
-                </button>
-              ))}
-            </div>
-          )}
-          <h3>{active.name}</h3>
-          <p className="meta">{active.meta}</p>
-          <p className="summary">{active.showcaseSummary}</p>
-          <Link className="featured-cta" href={`/${active.slug}/`}>
-            View {active.kind} demo <ArrowRight />
-          </Link>
+          <span className="view-toggle-thumb" aria-hidden="true" />
+          <button
+            type="button"
+            className="view-toggle-btn"
+            aria-pressed={mode === 'desktop'}
+            onClick={() => setMode('desktop')}
+          >
+            Desktop view
+          </button>
+          <button
+            type="button"
+            className="view-toggle-btn"
+            aria-pressed={mode === 'mobile'}
+            onClick={() => setMode('mobile')}
+          >
+            Mobile view
+          </button>
         </div>
-      </article>
+      </div>
 
-      {rest.map(entry => (
-        <article
-          key={entry.slug}
-          data-palette={entry.palette}
-          data-face={entry.typography}
-          data-cursor={`View ${entry.kind}`}
-        >
-          {entry.previewImage && (
-            <div className="card-media-wrap">
-              <Image
-                className="art"
-                src={entry.previewImage}
-                alt={`Screenshot of the fictional ${entry.name} demo`}
-                width={1200}
-                height={760}
-              />
-            </div>
-          )}
-          <div className="card-body">
-            <h3>{entry.name}</h3>
-            <p className="meta">{entry.meta}</p>
-            <p className="summary">{entry.showcaseSummary}</p>
-            <Link href={`/${entry.slug}/`}>
-              View {entry.kind} demo <ArrowRight />
-            </Link>
-          </div>
-        </article>
-      ))}
+      <div className="work-grid" data-view={mode}>
+        {items.map(entry => {
+          const isMobile = mode === 'mobile' && Boolean(entry.mobilePreviewImage);
+          return (
+            <article
+              key={entry.slug}
+              className="work-card"
+              data-palette={entry.palette}
+              data-face={entry.typography}
+            >
+              <div className="work-media">
+                {entry.previewImage && (
+                  <div
+                    className="work-layer work-layer-desktop"
+                    data-active={!isMobile}
+                    aria-hidden={isMobile}
+                  >
+                    <div className="work-browser-frame">
+                      <div className="work-browser-bar" aria-hidden="true">
+                        <BrowserDots />
+                        <span className="work-browser-url">{entry.slug}.demo</span>
+                      </div>
+                      <div className="work-shot-wrap">
+                        <Image
+                          className="work-shot"
+                          src={entry.previewImage}
+                          alt={`Desktop preview of the fictional ${entry.name} website`}
+                          width={1200}
+                          height={760}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {entry.mobilePreviewImage && (
+                  <div
+                    className="work-layer work-layer-mobile"
+                    data-active={isMobile}
+                    aria-hidden={!isMobile}
+                  >
+                    <div className="work-phone-frame">
+                      <Image
+                        className="work-shot"
+                        src={entry.mobilePreviewImage}
+                        alt={`Mobile preview of the fictional ${entry.name} website`}
+                        width={390}
+                        height={780}
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <div className="work-body">
+                <div className="work-tags">
+                  <span className="work-kind">{entry.kind}</span>
+                  {entry.area && <span className="work-area">{entry.area}</span>}
+                </div>
+                <h3>{entry.name}</h3>
+                <p className="summary">{entry.showcaseSummary}</p>
+                <p className="meta">{entry.meta}</p>
+                <Link className="work-link" href={`/${entry.slug}/`}>
+                  Open {entry.kind} demo <ArrowRight />
+                </Link>
+              </div>
+            </article>
+          );
+        })}
+      </div>
     </div>
   );
 }

@@ -46,7 +46,7 @@ export default function ContactInquiry({ siteConfig }: { siteConfig: SiteContact
       <p className="panel-intro">
         Fill in what you have, copy the message, and paste it when you reach out.
       </p>
-      <div className="inquiry-form">
+      <div className="inquiry-form inquiry-form-grid">
         <div className="field">
           <label htmlFor={`${id}-name`}>Business name</label>
           <input
