@@ -861,7 +861,7 @@
           drawDot(ctx, markX, markY, 18 * clamp(s1, 0, 1.1), COLOR.orange);
           ctx.restore();
 
-          // Line 2: "Websites for San Mateo."
+          // Line 2: "Websites for local business."
           if (s2 > 0.01) {
             ctx.save();
             const y2 = CY + 62 + (1 - s2) * 32 - cardOut * 20;
@@ -870,7 +870,7 @@
             ctx.fillStyle = COLOR.whiteSoft;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillText('Websites for San Mateo.', CX, y2);
+            ctx.fillText('Websites for local business.', CX, y2);
             ctx.restore();
           }
 

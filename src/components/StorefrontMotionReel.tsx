@@ -726,7 +726,7 @@ function renderRevealScene(ctx: CanvasRenderingContext2D, t: number) {
       ctx.fillStyle = COLOR.whiteSoft;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('Websites for San Mateo.', CX, y2);
+      ctx.fillText('Websites for local business.', CX, y2);
       ctx.restore();
     }
 
