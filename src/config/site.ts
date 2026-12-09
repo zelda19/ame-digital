@@ -19,7 +19,6 @@ export type SiteContactConfig = {
 
 export const siteConfig: SiteContactConfig = {
   brandName: 'Ame Digital',
-  // Change here if Saturday co-founder scope expands (e.g. 'San Mateo & Antipolo, Rizal').
   location: 'San Mateo, Rizal',
   pilotOffer: {
     heading: 'Free local pilot preview',
