@@ -34,7 +34,7 @@ export type SiteContactConfig = {
 
 export const siteConfig: SiteContactConfig = {
   brandName: 'Ame Digital',
-  location: 'San Mateo, Rizal',
+  location: 'San Mateo and Antipolo Rizal',
   services: [
     {
       title: 'One-page business storefront',
@@ -101,7 +101,7 @@ export const siteConfig: SiteContactConfig = {
   pilotOffer: {
     heading: 'Free local pilot preview',
     summary:
-      'Offering one local business in San Mateo, Rizal a free one-page website preview. Share your approved services, prices, hours, and contact details, and we will build a phone-friendly draft with one revision in return for feedback on what was clear or missing.',
+      'Offering one local business in San Mateo, and antipolo Rizal a free one-page website preview. Share your approved services, prices, hours, and contact details, and we will build a phone-friendly draft with one revision in return for feedback on what was clear or missing.',
     deliverables: [
       'One-page phone-friendly preview built around your approved details',
       'One revision round included after you review the draft',

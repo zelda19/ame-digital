@@ -1,138 +1,167 @@
 'use client';
 
-import { useEffect, useId, useState } from 'react';
-import type { SiteContactConfig } from '../config/site';
-import { copyText } from './copyText';
-import { CheckIcon, CopyIcon, MailIcon, MessageIcon, PhoneIcon } from './Icons';
+import { useState } from 'react';
+import { siteConfig } from '../config/site';
 
-const BUSINESS_TYPES = [
-  'Café / Food',
-  'Vet / Clinic',
-  'Salon / Grooming',
-  'Repair / Shop',
-  'Other',
+const GOALS = [
+  'Show my menu, services, or products clearly',
+  'Get more Messenger or phone inquiries',
+  'Replace an outdated or slow website',
+  'Start with a free one-page preview',
 ];
 
-export default function ContactInquiry({ siteConfig }: { siteConfig: SiteContactConfig }) {
+export function ContactInquiry() {
   const [businessName, setBusinessName] = useState('');
-  const [businessType, setBusinessType] = useState(BUSINESS_TYPES[0]);
-  const [area, setArea] = useState('');
-  const [questions, setQuestions] = useState('');
+  const [businessType, setBusinessType] = useState('');
+  const [goal, setGoal] = useState(GOALS[0]);
+  const [notes, setNotes] = useState('');
   const [copied, setCopied] = useState(false);
-  const id = useId();
-
-  useEffect(() => {
-    if (!copied) return;
-    const timer = window.setTimeout(() => setCopied(false), 2500);
-    return () => window.clearTimeout(timer);
-  }, [copied]);
 
   const message = [
-    `Hello ${siteConfig.brandName}, I would like to ask about the free 1-page website preview.`,
-    `Business: ${businessName.trim() || 'My local business'} (${businessType})`,
-    `Location: ${area.trim() || siteConfig.location}`,
-    `Top customer questions: ${questions.trim() || 'Services, prices, and opening hours'}`,
-  ].join('\n');
+    `Hi Ame Digital, I would like to request a free one-page preview.`,
+    businessName ? `Business: ${businessName}` : null,
+    businessType ? `Type: ${businessType}` : null,
+    `Goal: ${goal}`,
+    notes ? `Notes: ${notes}` : null,
+  ]
+    .filter(Boolean)
+    .join('\n');
 
-  async function handleCopy() {
-    if (await copyText(message)) {
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(message);
       setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
     }
-  }
+  };
 
   return (
-    <div className="inquiry-panel">
-      <h3>Prepare your inquiry message</h3>
-      <p className="panel-intro">
-        Fill in what you have, copy the message, and paste it when you reach out.
-      </p>
-      <div className="inquiry-form inquiry-form-grid">
-        <div className="field">
-          <label htmlFor={`${id}-name`}>Business name</label>
-          <input
-            id={`${id}-name`}
-            type="text"
-            value={businessName}
-            onChange={event => setBusinessName(event.target.value)}
-            placeholder="Banaba Brew Café"
-          />
+    <div className="sf-inquiry-grid">
+      <div className="sf-inquiry-info">
+        <div className="sf-mono" style={{ color: 'var(--sf-accent)', marginBottom: 12 }}>
+          Free preview offer
         </div>
-        <div className="field">
-          <label htmlFor={`${id}-type`}>Business type</label>
-          <select
-            id={`${id}-type`}
-            value={businessType}
-            onChange={event => setBusinessType(event.target.value)}
-          >
-            {BUSINESS_TYPES.map(type => (
-              <option key={type} value={type}>
-                {type}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className="field">
-          <label htmlFor={`${id}-area`}>Town or barangay in Rizal</label>
-          <input
-            id={`${id}-area`}
-            type="text"
-            value={area}
-            onChange={event => setArea(event.target.value)}
-            placeholder="Banaba or Ampid 1"
-          />
-        </div>
-        <div className="field">
-          <label htmlFor={`${id}-questions`}>What customers ask most</label>
-          <input
-            id={`${id}-questions`}
-            type="text"
-            value={questions}
-            onChange={event => setQuestions(event.target.value)}
-            placeholder="Menu prices and opening hours"
-          />
+        <h3
+          style={{
+            fontFamily: 'var(--sf-font-display)',
+            fontSize: '1.75rem',
+            fontWeight: 700,
+            letterSpacing: '-0.02em',
+            margin: '0 0 16px',
+          }}
+        >
+          See your business online before paying anything.
+        </h3>
+        <p style={{ color: 'var(--sf-muted)', margin: '0 0 24px' }}>
+          {siteConfig.pilotOffer.summary}
+        </p>
+        <div
+          style={{
+            borderTop: '1px solid var(--sf-border)',
+            paddingTop: 20,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 8,
+            fontSize: '0.875rem',
+            color: 'var(--sf-muted)',
+          }}
+        >
+          <div>
+            <strong style={{ color: 'var(--sf-ink)' }}>Location:</strong> {siteConfig.location}
+          </div>
+          <div>
+            <strong style={{ color: 'var(--sf-ink)' }}>Turnaround:</strong> Preview ready in 2 to 3 days
+          </div>
         </div>
       </div>
-      <div className="preview-block">
-        <span className="preview-label">Message preview</span>
-        <pre className="message-preview">{message}</pre>
+
+      <div className="sf-inquiry-form-wrap">
+        <div className="sf-form-grid">
+          <div className="sf-field">
+            <label htmlFor="sf-biz-name" className="sf-label">
+              Business name
+            </label>
+            <input
+              id="sf-biz-name"
+              type="text"
+              className="sf-input"
+              placeholder="e.g. Kape San Mateo"
+              value={businessName}
+              onChange={(e) => setBusinessName(e.target.value)}
+            />
+          </div>
+
+          <div className="sf-field">
+            <label htmlFor="sf-biz-type" className="sf-label">
+              Business type
+            </label>
+            <input
+              id="sf-biz-type"
+              type="text"
+              className="sf-input"
+              placeholder="e.g. Coffee shop, clinic, repair"
+              value={businessType}
+              onChange={(e) => setBusinessType(e.target.value)}
+            />
+          </div>
+
+          <div className="sf-field sf-field-full">
+            <label htmlFor="sf-goal" className="sf-label">
+              Primary goal
+            </label>
+            <select
+              id="sf-goal"
+              className="sf-select"
+              value={goal}
+              onChange={(e) => setGoal(e.target.value)}
+            >
+              {GOALS.map((g) => (
+                <option key={g} value={g}>
+                  {g}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div className="sf-field sf-field-full">
+            <label htmlFor="sf-notes" className="sf-label">
+              Optional notes (hours, location, or links)
+            </label>
+            <textarea
+              id="sf-notes"
+              rows={2}
+              className="sf-textarea"
+              placeholder="Anything you want included on the preview..."
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+            />
+          </div>
+        </div>
+
+        <div className="sf-label" style={{ marginBottom: 8 }}>
+          Generated message
+        </div>
+        <div className="sf-message-preview">{message}</div>
+
+        <div className="sf-form-actions">
+          <button type="button" className="sf-btn-primary" onClick={handleCopy}>
+            Copy message
+          </button>
+          {siteConfig.messengerUrl ? (
+            <a
+              href={siteConfig.messengerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="sf-btn-secondary"
+            >
+              Open Messenger
+            </a>
+          ) : null}
+          {copied ? <span className="sf-status-note">Copied to clipboard</span> : null}
+        </div>
       </div>
-      <div className="action-row">
-        <button type="button" className="button" onClick={handleCopy}>
-          {copied ? <CheckIcon /> : <CopyIcon />}
-          {copied ? 'Message copied. Paste it in Messenger' : 'Copy message'}
-        </button>
-        {siteConfig.messengerUrl && (
-          <a
-            className="button-secondary"
-            href={siteConfig.messengerUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <MessageIcon />
-            Open Messenger
-          </a>
-        )}
-        {siteConfig.phone && (
-          <a className="button-secondary" href={siteConfig.phone.href}>
-            <PhoneIcon />
-            Call / SMS ({siteConfig.phone.display})
-          </a>
-        )}
-        {siteConfig.email && (
-          <a
-            className="button-secondary"
-            href={`mailto:${siteConfig.email}?subject=${encodeURIComponent('Free 1-page website preview inquiry')}&body=${encodeURIComponent(message)}`}
-          >
-            <MailIcon />
-            Email us
-          </a>
-        )}
-      </div>
-      <p className="status-note" role="status" aria-live="polite">
-        {siteConfig.messengerUrl
-          ? 'Step 1: Copy your message first. Step 2: Open Messenger and paste it.'
-          : 'Copy your prepared message above, then paste it into Messenger when we connect.'}
-      </p>
     </div>
   );
 }
