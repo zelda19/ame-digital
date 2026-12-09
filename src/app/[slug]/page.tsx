@@ -1,5 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import '../../businesses/moss-kettle/styles.css';
+import '../../businesses/bantay-paws/styles.css';
+import '../../businesses/petal-part/styles.css';
+import '../../businesses/small-sprocket/styles.css';
 import { businesses, getBusiness } from '../../businesses/entries';
 import BusinessPage from '../../components/BusinessPage';
 

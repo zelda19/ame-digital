@@ -75,22 +75,6 @@ export function MailIcon() {
   );
 }
 
-export function ChevronLeftIcon() {
-  return (
-    <svg className="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="m10 3.5-4.5 4.5 4.5 4.5" />
-    </svg>
-  );
-}
-
-export function ChevronRightIcon() {
-  return (
-    <svg className="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="m6 3.5 4.5 4.5-4.5 4.5" />
-    </svg>
-  );
-}
-
 export function FacebookBrandIcon() {
   return (
     <svg className="icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

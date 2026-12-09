@@ -67,11 +67,10 @@ function SocialIconRow() {
 
 export default function Home() {
   const heroItems = businesses.map(
-    ({ slug, name, kind, imagery, previewImage, mobilePreviewImage }) => ({
+    ({ slug, name, kind, previewImage, mobilePreviewImage }) => ({
       slug,
       name,
       kind,
-      imagery,
       previewImage,
       mobilePreviewImage,
     }),
@@ -84,7 +83,6 @@ export default function Home() {
       showcaseSummary,
       palette,
       typography,
-      imagery,
       featured,
       previewImage,
       offerings,
@@ -113,7 +111,6 @@ export default function Home() {
         showcaseSummary,
         palette,
         typography,
-        imagery,
         featured,
         previewImage,
       };

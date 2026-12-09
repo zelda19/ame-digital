@@ -2,16 +2,13 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
-import type { BusinessImagery } from '../businesses/config';
-import { BusinessArt } from './BusinessArt';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, BrowserDots } from './Icons';
 
 export type HeroDemoItem = {
   slug: string;
   name: string;
   kind: string;
-  imagery: 'none' | BusinessImagery;
   previewImage?: string;
   mobilePreviewImage?: string;
 };
@@ -19,23 +16,36 @@ export type HeroDemoItem = {
 const AUTO_SWITCH_MS = 4500;
 
 export default function HeroShowcase({ items }: { items: HeroDemoItem[] }) {
+  const rootRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(true);
   const count = items.length;
   const active = items[activeIndex] ?? items[0];
   const isInitial = activeIndex === 0;
 
   useEffect(() => {
-    if (paused || count <= 1) return;
+    const el = rootRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(entries => {
+      setInView(entries[0]?.isIntersecting ?? true);
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (paused || !inView || count <= 1) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = window.setInterval(() => {
       setActiveIndex(current => (current + 1) % count);
     }, AUTO_SWITCH_MS);
     return () => window.clearInterval(timer);
-  }, [paused, count, activeIndex]);
+  }, [paused, inView, count, activeIndex]);
 
   return (
     <div
+      ref={rootRef}
       className="hero-showcase"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -69,7 +79,7 @@ export default function HeroShowcase({ items }: { items: HeroDemoItem[] }) {
           <div className="stage" aria-hidden="true">
             <div className="desktop">
               <div className="browser"><BrowserDots /></div>
-              {active.previewImage ? (
+              {active.previewImage && (
                 <Image
                   key={active.previewImage}
                   className="shot"
@@ -77,11 +87,8 @@ export default function HeroShowcase({ items }: { items: HeroDemoItem[] }) {
                   alt=""
                   width={1200}
                   height={760}
-                  priority={isInitial}
                 />
-              ) : active.imagery !== 'none' ? (
-                <BusinessArt imagery={active.imagery} />
-              ) : null}
+              )}
             </div>
             {active.mobilePreviewImage && (
               <div className="phone">

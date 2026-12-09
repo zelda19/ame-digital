@@ -2,10 +2,9 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
-import type { BusinessConfig, BusinessImagery } from '../businesses/config';
-import { BusinessArt } from './BusinessArt';
-import { ArrowRight, ChevronLeftIcon, ChevronRightIcon } from './Icons';
+import { useEffect, useRef, useState } from 'react';
+import type { BusinessConfig } from '../businesses/config';
+import { ArrowRight } from './Icons';
 
 export type ExampleCardItem = {
   slug: string;
@@ -15,7 +14,6 @@ export type ExampleCardItem = {
   showcaseSummary: string;
   palette: BusinessConfig['palette'];
   typography: BusinessConfig['typography'];
-  imagery: 'none' | BusinessImagery;
   featured?: boolean;
   previewImage?: string;
 };
@@ -23,24 +21,37 @@ export type ExampleCardItem = {
 const SPOTLIGHT_SWITCH_MS = 4800;
 
 export default function ExamplesShowcase({ items }: { items: ExampleCardItem[] }) {
+  const rootRef = useRef<HTMLDivElement>(null);
   const initialIndex = Math.max(0, items.findIndex(entry => entry.featured));
   const [activeIndex, setActiveIndex] = useState(initialIndex);
   const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(false);
   const count = items.length;
   const active = items[activeIndex] ?? items[0];
   const rest = items.filter((_, index) => index !== activeIndex);
 
   useEffect(() => {
-    if (paused || count <= 1) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const el = rootRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(entries => {
+      setInView(entries[0]?.isIntersecting ?? false);
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (paused || !inView || count <= 1) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches) return;
     const timer = window.setInterval(() => {
       setActiveIndex(current => (current + 1) % count);
     }, SPOTLIGHT_SWITCH_MS);
     return () => window.clearInterval(timer);
-  }, [paused, count, activeIndex]);
+  }, [paused, inView, count, activeIndex]);
 
   return (
     <div
+      ref={rootRef}
       className="examples"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -64,7 +75,7 @@ export default function ExamplesShowcase({ items }: { items: ExampleCardItem[] }
           data-cursor={`View ${active.kind}`}
           aria-label={`Open the ${active.name} demo`}
         >
-          {active.previewImage ? (
+          {active.previewImage && (
             <Image
               className="art"
               src={active.previewImage}
@@ -72,44 +83,22 @@ export default function ExamplesShowcase({ items }: { items: ExampleCardItem[] }
               width={1200}
               height={760}
             />
-          ) : active.imagery !== 'none' ? (
-            <BusinessArt imagery={active.imagery} />
-          ) : null}
+          )}
         </Link>
         <div className="card-body featured-body">
           {count > 1 && (
-            <div className="spotlight-controls">
-              <div className="spotlight-pills" role="group" aria-label="Select spotlight business">
-                {items.map((item, index) => (
-                  <button
-                    key={item.slug}
-                    type="button"
-                    className="spotlight-pill"
-                    aria-pressed={index === activeIndex}
-                    onClick={() => setActiveIndex(index)}
-                  >
-                    {item.kind}
-                  </button>
-                ))}
-              </div>
-              <div className="step-buttons" role="group" aria-label="Step through spotlight businesses">
+            <div className="spotlight-pills" role="group" aria-label="Select spotlight business">
+              {items.map((item, index) => (
                 <button
+                  key={item.slug}
                   type="button"
-                  className="step-btn"
-                  aria-label="Previous spotlight business"
-                  onClick={() => setActiveIndex(current => (current - 1 + count) % count)}
+                  className="spotlight-pill"
+                  aria-pressed={index === activeIndex}
+                  onClick={() => setActiveIndex(index)}
                 >
-                  <ChevronLeftIcon />
+                  {item.kind}
                 </button>
-                <button
-                  type="button"
-                  className="step-btn"
-                  aria-label="Next spotlight business"
-                  onClick={() => setActiveIndex(current => (current + 1) % count)}
-                >
-                  <ChevronRightIcon />
-                </button>
-              </div>
+              ))}
             </div>
           )}
           <h3>{active.name}</h3>
@@ -128,7 +117,7 @@ export default function ExamplesShowcase({ items }: { items: ExampleCardItem[] }
           data-face={entry.typography}
           data-cursor={`View ${entry.kind}`}
         >
-          {entry.previewImage ? (
+          {entry.previewImage && (
             <div className="card-media-wrap">
               <Image
                 className="art"
@@ -138,11 +127,7 @@ export default function ExamplesShowcase({ items }: { items: ExampleCardItem[] }
                 height={760}
               />
             </div>
-          ) : entry.imagery !== 'none' ? (
-            <div className="card-media-wrap">
-              <BusinessArt imagery={entry.imagery} />
-            </div>
-          ) : null}
+          )}
           <div className="card-body">
             <h3>{entry.name}</h3>
             <p className="meta">{entry.meta}</p>

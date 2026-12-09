@@ -1,9 +1,3 @@
-@import "tailwindcss";
-@import "../businesses/moss-kettle/styles.css";
-@import "../businesses/bantay-paws/styles.css";
-@import "../businesses/petal-part/styles.css";
-@import "../businesses/small-sprocket/styles.css";
-
 @font-face {
   font-family: "P052";
   src: url("/fonts/p052-roman.woff") format("woff");
@@ -105,8 +99,10 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; color: var(--ink); background: var(--paper); }
+body { margin: 0; color: var(--ink); background: var(--paper); overflow-x: clip; }
 main { overflow-wrap: anywhere; }
+a, button, input, select { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+button, input, select { font: inherit; }
 h1, h2, h3, p, figure, dl, dd { margin: 0; }
 h1, h2 {
   font-family: var(--font-display);
@@ -114,7 +110,7 @@ h1, h2 {
   line-height: 1.04;
   text-wrap: balance;
 }
-h1 { font-size: clamp(2.6rem, 6vw, 4.75rem); letter-spacing: -.03em; }
+h1 { font-size: clamp(2.15rem, 6vw, 4.75rem); letter-spacing: -.03em; }
 h2 { font-size: clamp(1.9rem, 3.2vw, 3.1rem); letter-spacing: -.025em; }
 a {
   color: var(--action);
@@ -223,7 +219,7 @@ nav a, .actions a, .card-body > a, .demo-bar a { display: inline-flex; align-ite
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 140ms var(--ease-out);
 }
 .hero-tab { min-height: 44px; }
-.hero-tab:hover, .spotlight-pill:hover, .step-btn:hover {
+.hero-tab:hover, .spotlight-pill:hover {
   border-color: color-mix(in srgb, var(--ls-ink) 32%, transparent);
 }
 .hero-tab[aria-pressed="true"], .spotlight-pill[aria-pressed="true"] {
@@ -232,26 +228,7 @@ nav a, .actions a, .card-body > a, .demo-bar a { display: inline-flex; align-ite
   color: #ffffff;
   font-weight: 600;
 }
-.step-buttons {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  flex: none;
-}
-.step-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 8px;
-  border: 1px solid var(--ls-rule);
-  background: var(--ls-surface);
-  color: var(--ls-ink);
-  cursor: pointer;
-  transition: background-color 160ms ease, border-color 160ms ease, transform 140ms var(--ease-out);
-}
-.step-btn:active, .spotlight-pill:active { transform: scale(0.96); }
+.spotlight-pill:active { transform: scale(0.96); }
 
 .stage-link { display: block; color: var(--ls-ink); text-decoration: none; border-radius: 16px; }
 .stage {
@@ -331,18 +308,12 @@ figcaption { padding-top: 12px; font-size: .875rem; color: var(--muted); }
   outline-offset: -1px;
 }
 .featured-body { min-width: 0; }
-.spotlight-controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 16px;
-}
 .spotlight-pills {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   min-width: 0;
+  margin-bottom: 16px;
 }
 .spotlight-pill {
   min-height: 36px;
@@ -350,7 +321,6 @@ figcaption { padding-top: 12px; font-size: .875rem; color: var(--muted); }
   background: var(--ls-paper);
   font-size: .8125rem;
 }
-.spotlight-controls .step-btn { background: var(--ls-paper); }
 .card-body .meta { margin-top: 8px; font-size: .875rem; color: var(--ls-muted); }
 .examples article:not([data-featured="true"]) .card-body > a::after {
   content: "";
@@ -739,7 +709,7 @@ footer { padding-block: 28px; font-size: .875rem; color: var(--muted); }
   .wrap { width: calc(100% - 48px); }
   .hero { grid-template-columns: 1fr; gap: 32px; }
   .hero, .section { padding-block: 48px; }
-  .section-secondary { padding-top: 0; }
+  .section-secondary, .motion-reel-section { padding-top: 0; }
   .examples { grid-template-columns: 1fr; gap: 20px; }
   .examples article[data-featured="true"] { grid-template-columns: 1fr; gap: 20px; padding: 20px; }
   .examples article:not([data-featured="true"]):has(.card-media-wrap) {
@@ -754,6 +724,7 @@ footer { padding-block: 28px; font-size: .875rem; color: var(--muted); }
 
 @media (pointer: coarse) {
   .button, .button-secondary { min-height: 48px; padding: 12px 20px; }
+  .spotlight-pill { min-height: 44px; padding: 8px 14px; }
 }
 
 @media (max-width: 640px) {
@@ -784,7 +755,7 @@ footer { padding-block: 28px; font-size: .875rem; color: var(--muted); }
 }
 
 @media (max-width: 380px) {
-  .demo-switch, .spotlight-pills {
+  .demo-switch {
     padding-right: 16px;
     mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 18px), transparent 100%);
   }
@@ -794,23 +765,24 @@ footer { padding-block: 28px; font-size: .875rem; color: var(--muted); }
   .wrap { width: calc(100% - 32px); }
   .bar { padding-block: 8px; gap: 4px 12px; }
   .brand span { display: none; }
-  nav { gap: 0 16px; font-size: .9375rem; }
-  .site-head nav a { text-decoration: none; font-weight: 500; }
+  nav { gap: 0 14px; font-size: .9375rem; }
+  .site-head nav a { text-decoration: none; font-weight: 500; white-space: nowrap; }
   .hero { padding-block: 24px 36px; gap: 24px; }
   .section { padding-block: 36px; }
-  .section-secondary { padding-top: 0; }
-  .hero .actions { margin-top: 20px; gap: 8px 16px; }
-  .hero-tabs, .spotlight-pills { gap: 4px; }
-  .spotlight-pills {
+  .section-secondary, .motion-reel-section { padding-top: 0; }
+  .motion-reel-frame { margin-top: 16px; border-radius: 12px; }
+  .hero .actions { margin-top: 20px; flex-direction: column; align-items: stretch; gap: 8px; }
+  .hero .actions a:not(.button) { justify-content: center; }
+  .hero-tabs, .spotlight-pills {
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
-    padding-bottom: 2px;
+    gap: 8px;
+    padding-right: 16px;
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 18px), transparent 100%);
   }
-  .spotlight-pills::-webkit-scrollbar { display: none; }
-  .hero-tab, .spotlight-pill { padding: 6px 9px; font-size: .8125rem; }
-  .spotlight-pill { flex: none; min-height: 38px; }
-  .spotlight-controls .step-btn { width: 36px; height: 38px; }
+  .hero-tabs::-webkit-scrollbar, .spotlight-pills::-webkit-scrollbar { display: none; }
+  .hero-tab, .spotlight-pill { flex: none; min-height: 44px; padding: 8px 14px; font-size: .875rem; }
   .stage {
     display: flex;
     justify-content: center;

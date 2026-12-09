@@ -34,6 +34,8 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory out
 
 Open [localhost:4173](http://127.0.0.1:4173/). With the preview running, use `npm run smoke` to check the showcase, all preview images, fonts, all four business pages, and 404 behavior.
 
+Run `npm run build` after source changes to refresh `out/`; the static preview does not rebuild automatically.
+
 ## Configure Ame Digital contact channels
 
 Set optional live contact channels (`messengerUrl`, `facebookUrl`, `phone`, `email`) and pilot offer copy in [src/config/site.ts](src/config/site.ts). Unset channels are omitted cleanly from the homepage UI.
@@ -46,7 +48,6 @@ To add a demo using an existing layout, create `src/businesses/<slug>/config.ts`
 
 ## Project documentation
 
-In the storefront motion reel, wait for the animated guide ring to have a positive radius before drawing it: a negative canvas arc radius stops playback before it can loop.
-After resolving a merge in the reel, check both versions for stray conflict markers and verify playback past 15 seconds.
+After resolving a merge in the reel, check both versions for stray conflict markers and verify that playback restarts from the opening frame.
 
 Built with Next.js, TypeScript, and Tailwind CSS. If you have the local project docs, see `CONTEXT.md` for the workspace map, `docs/decisions.md` for architecture decisions, and `docs/implementation.md` for verification results.
