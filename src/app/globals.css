@@ -382,6 +382,31 @@ figcaption { padding-top: 12px; font-size: .875rem; color: var(--muted); }
   background: color-mix(in srgb, var(--ls-surface) 92%, var(--ls-ink));
 }
 
+.motion-reel-section {
+  padding-top: 0;
+}
+.motion-reel-head h2 {
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+}
+.motion-reel-head p {
+  margin-top: 10px;
+  max-width: 56ch;
+  color: var(--muted);
+}
+.motion-reel-frame {
+  margin-top: 24px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: #0e0e10;
+}
+.motion-reel-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+
 .band { background: var(--wash); }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
 .pair h2 { font-size: clamp(1.75rem, 2.8vw, 2.5rem); }

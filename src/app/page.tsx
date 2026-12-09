@@ -4,6 +4,7 @@ import ContactInquiry from '../components/ContactInquiry';
 import DemoCursor from '../components/DemoCursor';
 import ExamplesShowcase from '../components/ExamplesShowcase';
 import HeroShowcase from '../components/HeroShowcase';
+import StorefrontMotionReel from '../components/StorefrontMotionReel';
 import {
   FacebookBrandIcon,
   MailIcon,
@@ -165,6 +166,8 @@ export default function Home() {
           <p>{businesses.length} fictional {siteConfig.location} sites built from one template. Each puts what local customers ask about first.</p>
           <ExamplesShowcase items={exampleItems} />
         </section>
+
+        <StorefrontMotionReel />
 
         <div className="band">
           <div className="wrap section pair">
