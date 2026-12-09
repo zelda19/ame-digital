@@ -621,14 +621,22 @@ function renderTypeScene(ctx: CanvasRenderingContext2D, t: number) {
   const baseRadius = 330 * clamp(ringIn, 0, 1.08);
 
   const guideAlpha = (1 - easeOutCubic(disperseU)) * 0.25 * clamp(ringIn, 0, 1);
+<<<<<<< HEAD
   const guideRadius = baseRadius - 56;
   if (guideAlpha > 0.01 && guideRadius > 0) {
+=======
+  if (guideAlpha > 0.01) {
+>>>>>>> b3de8a68f8a30c558c01ca35424b9836169ce2e5
     ctx.save();
     ctx.globalAlpha = guideAlpha;
     ctx.strokeStyle = COLOR.white;
     ctx.lineWidth = 2;
     ctx.beginPath();
+<<<<<<< HEAD
     ctx.arc(CX, CY, guideRadius, 0, Math.PI * 2);
+=======
+    ctx.arc(CX, CY, baseRadius - 56, 0, Math.PI * 2);
+>>>>>>> b3de8a68f8a30c558c01ca35424b9836169ce2e5
     ctx.stroke();
     ctx.restore();
   }
