@@ -47,5 +47,6 @@ To add a demo using an existing layout, create `src/businesses/<slug>/config.ts`
 ## Project documentation
 
 In the storefront motion reel, wait for the animated guide ring to have a positive radius before drawing it: a negative canvas arc radius stops playback before it can loop.
+After resolving a merge in the reel, check both versions for stray conflict markers and verify playback past 15 seconds.
 
 Built with Next.js, TypeScript, and Tailwind CSS. If you have the local project docs, see `CONTEXT.md` for the workspace map, `docs/decisions.md` for architecture decisions, and `docs/implementation.md` for verification results.
