@@ -112,7 +112,7 @@ export function StorefrontShowcase() {
             >
               <div className="sf-specimen-head">
                 <div>
-                  <div className="sf-mono" style={{ color: 'var(--sf-accent)', marginBottom: 6 }}>
+                  <div className="sf-mono" style={{ color: 'var(--sf-accent)', marginBottom: 8 }}>
                     Concept 0{activeIndex + 1} · {active.kind}
                   </div>
                   <h3 className="sf-specimen-title">{active.name}</h3>

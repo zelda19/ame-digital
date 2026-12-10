@@ -40,7 +40,7 @@ export function ContactInquiry() {
   return (
     <div className="sf-inquiry-grid">
       <div className="sf-inquiry-info">
-        <div className="sf-mono" style={{ color: 'var(--sf-accent)', marginBottom: 12 }}>
+        <div className="sf-mono" style={{ color: 'var(--sf-accent)', marginBottom: 8 }}>
           Free preview offer
         </div>
         <h3
@@ -60,7 +60,7 @@ export function ContactInquiry() {
         <div
           style={{
             borderTop: '1px solid var(--sf-border)',
-            paddingTop: 20,
+            paddingTop: 24,
             display: 'flex',
             flexDirection: 'column',
             gap: 8,
