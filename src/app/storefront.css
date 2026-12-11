@@ -1,11 +1,13 @@
 .storefront {
-  --sf-bg: #fafafa;
-  --sf-surface: #f0f1f2;
-  --sf-ink: #111214;
-  --sf-muted: #5a5e66;
-  --sf-accent: #d9381e;
-  --sf-border: #d8dade;
-  --sf-border-strong: #111214;
+  --sf-bg: #ffffff;
+  --sf-surface: #f4f7fc;
+  --sf-ink: #111318;
+  --sf-muted: #525b6e;
+  --sf-accent: #4070c8;
+  --sf-accent-hover: #2a4e9b;
+  --sf-accent-on-dark: #6495ed;
+  --sf-border: #d8e0ef;
+  --sf-border-strong: #111318;
   --sf-font-display: 'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif;
   --sf-font-sans: 'IBM Plex Sans', 'Inter', system-ui, -apple-system, sans-serif;
   --sf-font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -415,7 +417,7 @@
 }
 
 .sf-specimen-tab[aria-selected='true'] .sf-tab-num {
-  color: #ff6b6b;
+  color: var(--sf-accent-on-dark);
 }
 
 .sf-tab-num {
