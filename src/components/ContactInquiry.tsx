@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { siteConfig } from '../config/site';
+import { contactConfig, buildMailtoHref } from '../lib/contact';
 
 const GOALS = [
   'Show my menu, services, or products clearly',
@@ -147,19 +148,19 @@ export function ContactInquiry() {
 
         <div className="sf-form-actions">
           <button type="button" className="sf-btn-primary" onClick={handleCopy}>
-            Copy message
+            {copied ? 'Copied!' : 'Copy message'}
           </button>
-          {siteConfig.messengerUrl ? (
-            <a
-              href={siteConfig.messengerUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="sf-btn-secondary"
-            >
-              Open Messenger
-            </a>
-          ) : null}
-          {copied ? <span className="sf-status-note">Copied to clipboard</span> : null}
+          <a
+            href={contactConfig.messengerUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="sf-btn-secondary"
+          >
+            Send via Messenger
+          </a>
+          <a href={buildMailtoHref(message)} className="sf-btn-secondary">
+            Send via Email
+          </a>
         </div>
       </div>
     </div>

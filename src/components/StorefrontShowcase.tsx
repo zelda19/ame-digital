@@ -1,11 +1,15 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
+import { TypewriterText } from './TypewriterText';
 import { businesses } from '../businesses/entries';
+import { siteConfig } from '../config/site';
 
 export function StorefrontShowcase() {
   const [activeSlug, setActiveSlug] = useState(businesses[0].slug);
+  const [previewMode, setPreviewMode] = useState<'desktop' | 'mobile'>('desktop');
   const active = businesses.find((b) => b.slug === activeSlug) ?? businesses[0];
   const activeIndex = businesses.findIndex((b) => b.slug === active.slug);
 
@@ -26,7 +30,7 @@ export function StorefrontShowcase() {
               <div>
                 <div style={{ fontWeight: 600 }}>Ame Digital</div>
                 <div style={{ fontSize: '0.875rem', color: 'var(--sf-muted)' }}>
-                  San Mateo, Rizal
+                  {siteConfig.location}
                 </div>
               </div>
               <div>
@@ -39,7 +43,7 @@ export function StorefrontShowcase() {
             <div className="sf-hero-main">
               <div className="sf-eyebrow">Web Design &amp; Development</div>
               <h1 className="sf-h1">
-                Websites built for local businesses
+                <TypewriterText text="Websites built for local businesses" />
               </h1>
               <p className="sf-hero-lead">
                 We build websites for shops, service businesses and independent brands. Show your products, share your services and make your business easier to contact.
@@ -119,13 +123,32 @@ export function StorefrontShowcase() {
                   <p className="sf-specimen-summary">{active.showcaseSummary}</p>
                 </div>
                 <Link href={`/${active.slug}/`} className="sf-btn-primary">
-                  Open concept site
+                  Open concept site <span className="sf-btn-arrow" aria-hidden="true">→</span>
                 </Link>
               </div>
 
-              <div className="sf-specimen-media">
-                <div className="sf-media-frame">
-                  <img
+              <div className="sf-media-toggle" role="group" aria-label="Preview device">
+                <button
+                  type="button"
+                  className="sf-media-toggle-btn"
+                  aria-pressed={previewMode === 'desktop'}
+                  onClick={() => setPreviewMode('desktop')}
+                >
+                  Desktop
+                </button>
+                <button
+                  type="button"
+                  className="sf-media-toggle-btn"
+                  aria-pressed={previewMode === 'mobile'}
+                  onClick={() => setPreviewMode('mobile')}
+                >
+                  Mobile
+                </button>
+              </div>
+
+              <div className="sf-specimen-media" data-preview-mode={previewMode}>
+                <div className="sf-media-frame sf-media-frame--desktop">
+                  <Image
                     src={`/previews/${active.slug}-desktop.png`}
                     alt={`${active.name} desktop website preview`}
                     width={1200}
@@ -133,8 +156,8 @@ export function StorefrontShowcase() {
                   />
                   <div className="sf-media-caption">Desktop</div>
                 </div>
-                <div className="sf-media-frame">
-                  <img
+                <div className="sf-media-frame sf-media-frame--mobile">
+                  <Image
                     src={`/previews/${active.slug}-mobile.png`}
                     alt={`${active.name} mobile website preview`}
                     width={390}

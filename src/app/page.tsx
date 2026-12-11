@@ -1,5 +1,6 @@
 import './storefront.css';
 import { siteConfig } from '../config/site';
+import { contactConfig } from '../lib/contact';
 import { StorefrontShowcase } from '../components/StorefrontShowcase';
 import { ContactInquiry } from '../components/ContactInquiry';
 
@@ -103,7 +104,16 @@ export default function HomePage() {
           <span>
             {siteConfig.brandName} · {siteConfig.location}
           </span>
-          <span>Independent Web Development Studio</span>
+          <div className="sf-footer-links">
+            <a
+              href={contactConfig.messengerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Messenger
+            </a>
+            <a href={`mailto:${contactConfig.email}`}>Email</a>
+          </div>
         </div>
       </footer>
     </div>
