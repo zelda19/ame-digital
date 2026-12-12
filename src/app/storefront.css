@@ -138,7 +138,7 @@
 
 /* Hero */
 .sf-hero {
-  padding: var(--space-6) 0 var(--space-5);
+  padding: var(--space-6) 0 var(--space-6);
   border-bottom: 1px solid var(--sf-border);
 }
 
@@ -841,7 +841,7 @@
 
 @media (max-width: 767px) {
   .sf-hero {
-    padding: 24px 0 28px;
+    padding: 24px 0 32px;
   }
 
   .sf-hero-meta {

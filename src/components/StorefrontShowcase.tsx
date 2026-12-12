@@ -13,14 +13,6 @@ export function StorefrontShowcase() {
   const active = businesses.find((b) => b.slug === activeSlug) ?? businesses[0];
   const activeIndex = businesses.findIndex((b) => b.slug === active.slug);
 
-  const handleSelectFromHero = (slug: string) => {
-    setActiveSlug(slug);
-    const el = document.getElementById('work');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
     <>
       <section className="sf-hero">
@@ -57,21 +49,6 @@ export function StorefrontShowcase() {
                 </a>
               </div>
             </div>
-          </div>
-
-          <div className="sf-index-strip" aria-label="Live demo index">
-            {businesses.map((biz, idx) => (
-              <button
-                key={biz.slug}
-                type="button"
-                className="sf-index-item"
-                onClick={() => handleSelectFromHero(biz.slug)}
-              >
-                <span className="sf-index-num">0{idx + 1}</span>
-                <span className="sf-index-title">{biz.name}</span>
-                <span className="sf-index-sub">{biz.kind}</span>
-              </button>
-            ))}
           </div>
         </div>
       </section>
